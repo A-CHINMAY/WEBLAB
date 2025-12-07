@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>jQuery Animation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        #box {
+            width: 100px;
+            height: 100px;
+            background: lightblue;
+            margin-top: 20px;
+            text-align: center;
+            line-height: 100px;
+            font-weight: bold;
+        }
+        .color {
+            background: orange !important;
+        }
+    </style>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(function () {
+            $("#add").click(function () {
+                $("p").append(" Appended text.");
+                $("ul").append("<li>New Item</li>");
+            });
+
+            $("#animate").click(function () {
+                $("#box").animate({
+                    width: "200px",
+                    height: "200px",
+                    opacity: 0.7
+                }, 1000).addClass("color");
+            });
+        });
+    </script>
+</head>
+
+<body>
+    <h2>jQuery Example</h2>
+    <p>This is a paragraph.</p>
+    <button id="add">Append</button>
+    <ul>
+        <li>Item 1</li>
+        <li>Item 2</li>
+    </ul>
+    <div id="box">Animate</div>
+    <button id="animate">Start</button>
+</body>
+</html>

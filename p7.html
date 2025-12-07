@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>JSON & Hash Tasks</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 20px;
+        }
+
+        input,
+        textarea {
+            width: 250px;
+            margin: 5px;
+        }
+
+        button {
+            margin: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h3>a) JSON Text → JavaScript Object</h3>
+    <input id="jsonIn" placeholder='{"name":"Ram","age":20}'>
+    <button onclick="jsonToObj()">Convert</button>
+    <p id="aOut"></p>
+
+    <h3>b) JSON Date → JS Date</h3>
+    <input id="dateIn" placeholder='{"date":"2025-01-01"}'>
+    <button onclick="jsonToDate()">Convert</button>
+    <p id="bOut"></p>
+
+    <h3>c) JSON ↔ CSV</h3>
+    <textarea id="jsonCSV" placeholder='[{"name":"A","age":21}]'></textarea><br>
+    <button onclick="j2c()">JSON → CSV</button>
+    <button onclick="c2j()">CSV → JSON</button>
+    <p id="cOut"></p>
+
+    <h3>d) Hash a String</h3>
+    <input id="hashIn" placeholder="Enter text">
+    <button onclick="makeHash()">Hash</button>
+    <p id="dOut"></p>
+
+    <script>
+        function jsonToObj() {
+            let obj = JSON.parse(document.getElementById("jsonIn").value);
+            document.getElementById("aOut").innerText = "Name: " + obj.name + ", Age: " + obj.age;
+        }
+
+        function jsonToDate() {
+            let obj = JSON.parse(document.getElementById("dateIn").value);
+            let d = new Date(obj.date);
+            document.getElementById("bOut").innerText = d.toDateString();
+        }
+
+        function j2c() {
+            let arr = JSON.parse(document.getElementById("jsonCSV").value);
+            let csv = "name,age\n" + arr.map(r => r.name + "," + r.age).join("\n");
+            document.getElementById("cOut").innerText = csv;
+        }
+
+        function c2j() {
+            let lines = document.getElementById("jsonCSV").value.split("\n");
+            let h = lines[0].split(",");
+            let out = [];
+            for (let i = 1; i < lines.length; i++) {
+                let p = lines[i].split(",");
+                out.push({ [h[0]]: p[0], [h[1]]: p[1] });
+            }
+            document.getElementById("cOut").innerText = JSON.stringify(out);
+        }
+
+        async function makeHash() {
+            let msg = document.getElementById("hashIn").value;
+            let enc = new TextEncoder().encode(msg);
+            let buf = await crypto.subtle.digest("SHA-256", enc);
+            let hash = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+            document.getElementById("dOut").innerText = hash;
+        }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>AJAX Demo</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        button {
+            margin: 5px;
+            padding: 8px 15px;
+        }
+
+        div {
+            margin-top: 10px;
+            font-size: 18px;
+        }
+    </style>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+
+<body>
+
+    <h2>AJAX Examples</h2>
+
+    <button onclick="loadTextPlain()">Load Text (JS AJAX)</button>
+    <div id="out1"></div>
+
+    <button onclick="loadTextJQ()">Load Text (jQuery ajax)</button>
+    <div id="out2"></div>
+
+    <button onclick="loadJSON()">Load JSON (getJSON)</button>
+    <div id="out3"></div>
+
+    <button onclick="parseJsonDemo()">Parse JSON String</button>
+    <div id="out4"></div>
+
+    <script>
+        function loadTextPlain() {
+            var x = new XMLHttpRequest();
+            x.open("GET", "data.txt", true);
+            x.onload = function () {
+                if (x.status == 200) document.getElementById("out1").innerHTML = x.responseText;
+            };
+            x.send();
+        }
+
+        function loadTextJQ() {
+            $.ajax({
+                url: "data.txt",
+                success: function (data) {
+                    $("#out2").html(data);
+                }
+            });
+        }
+
+        function loadJSON() {
+            $.getJSON("data.json", function (obj) {
+                $("#out3").html("Name: " + obj.name + ", Age: " + obj.age);
+            });
+        }
+
+        function parseJsonDemo() {
+            var str = '{"city":"Bengaluru","temp":30}';
+            var obj = $.parseJSON(str);
+            document.getElementById("out4").innerHTML = obj.city + " - " + obj.temp;
+        }
+    </script>
+
+</body>
+
+</html>

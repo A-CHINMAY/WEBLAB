@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Registration Form</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: lightcyan;
+        }
+
+        h2 {
+            text-align: center;
+            color: darkblue;
+            font-size: 28px;
+        }
+
+        table {
+            width: 50%;
+            margin: auto;
+            background: white;
+            border-radius: 8px;
+            border: 2px solid navy;
+            padding: 10px;
+        }
+
+        td {
+            padding: 10px;
+            font-size: 18px;
+            color: darkslategray;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 6px;
+            font-size: 16px;
+            border: 1px solid gray;
+            border-radius: 4px;
+        }
+
+        input[type="radio"] {
+            margin-right: 5px;
+        }
+
+        input[type="submit"] {
+            width: 100%;
+            padding: 10px;
+            background: darkblue;
+            color: white;
+            border: none;
+            font-size: 18px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        input[type="submit"]:hover {
+            background: royalblue;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h2>Registration Form</h2>
+
+    <form>
+        <table>
+            <tr>
+                <td>First Name:</td>
+                <td><input type="text" name="fname" required></td>
+            </tr>
+
+            <tr>
+                <td>Last Name:</td>
+                <td><input type="text" name="lname" required></td>
+            </tr>
+
+            <tr>
+                <td>Email:</td>
+                <td><input type="email" name="email" required></td>
+            </tr>
+
+            <tr>
+                <td>Password:</td>
+                <td><input type="password" name="password" required></td>
+            </tr>
+
+            <tr>
+                <td>Gender:</td>
+                <td>
+                    <input type="radio" name="gender" value="Male"> Male
+                    <input type="radio" name="gender" value="Female"> Female
+                </td>
+            </tr>
+
+            <tr>
+                <td>Country:</td>
+                <td>
+                    <select name="country">
+                        <option>India</option>
+                        <option>USA</option>
+                        <option>UK</option>
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Comments:</td>
+                <td><textarea name="comments" rows="4"></textarea></td>
+            </tr>
+
+            <tr>
+                <td colspan="2"><input type="submit" value="Register"></td>
+            </tr>
+        </table>
+    </form>
+
+</body>
+
+</html>
